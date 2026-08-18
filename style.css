@@ -1,3 +1,317 @@
-﻿body
-{
+﻿/* ---------- General ---------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+
+/* ---------- Theme variables ---------- */
+
+.page {
+    --background: #f5f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --secondary-text: #64748b;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --border: #e2e8f0;
+    --shadow: rgba(15, 23, 42, 0.08);
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+/* ---------- Dark mode ---------- */
+
+.theme-toggle:checked + .page {
+    --background: #0f172a;
+    --surface: #1e293b;
+    --text: #f8fafc;
+    --secondary-text: #cbd5e1;
+    --primary: #818cf8;
+    --primary-hover: #a5b4fc;
+    --border: #334155;
+    --shadow: rgba(0, 0, 0, 0.25);
+}
+
+
+/* Hide real checkbox */
+
+.theme-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* ---------- Layout ---------- */
+
+.container {
+    width: 90%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+
+/* ---------- Header ---------- */
+
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.site-header h1 {
+    font-size: 1.7rem;
+    color: var(--text);
+}
+
+.job-title {
+    color: var(--secondary-text);
+    margin-right: auto;
+}
+
+
+/* ---------- Dark / Light button ---------- */
+
+.theme-button {
+    background: var(--primary);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+    .theme-button::before {
+        content: "🌙 Dark Mode";
+        font-size: 0.9rem;
+    }
+
+.theme-toggle:checked + .page .theme-button::before {
+    content: "☀️ Light Mode";
+}
+
+.theme-button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+
+/* ---------- Hero ---------- */
+
+.hero {
+    padding: 80px 0 60px;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.profile-image {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 7px solid var(--surface);
+    box-shadow: 0 15px 40px var(--shadow);
+}
+
+.hero-text {
+    flex: 1;
+}
+
+    .hero-text h2 {
+        font-size: 3rem;
+        margin-bottom: 18px;
+        line-height: 1.1;
+    }
+
+    .hero-text p {
+        color: var(--secondary-text);
+        font-size: 1.1rem;
+        max-width: 650px;
+    }
+
+
+/* ---------- Sections ---------- */
+
+section:not(.hero) {
+    padding: 35px 0;
+}
+
+section h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.about .container,
+.projects .container,
+.contact .container {
+    background: var(--surface);
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 30px var(--shadow);
+}
+
+.about p {
+    color: var(--secondary-text);
+    font-size: 1.05rem;
+}
+
+
+/* ---------- Projects ---------- */
+
+.project-card {
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 15px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .project-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 25px var(--shadow);
+    }
+
+    .project-card h3 {
+        color: var(--primary);
+        margin-bottom: 10px;
+    }
+
+    .project-card p {
+        color: var(--secondary-text);
+    }
+
+
+/* ---------- Contact ---------- */
+
+.contact-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+    .contact-list li {
+        background: var(--background);
+        padding: 18px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+    }
+
+    .contact-list a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .contact-list a:hover {
+            text-decoration: underline;
+        }
+
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    text-align: center;
+    padding: 45px 20px;
+    color: var(--secondary-text);
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 750px) {
+
+    .header-content {
+        flex-wrap: wrap;
+    }
+
+    .job-title {
+        width: 100%;
+        order: 3;
+    }
+
+    .hero {
+        padding-top: 50px;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .profile-image {
+        width: 190px;
+        height: 190px;
+    }
+
+    .hero-text h2 {
+        font-size: 2.3rem;
+    }
+
+    .contact-list {
+        grid-template-columns: 1fr;
+    }
+
+    .about .container,
+    .projects .container,
+    .contact .container {
+        padding: 25px;
+    }
+}
+
+
+/* ---------- Small phones ---------- */
+
+@media (max-width: 450px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .site-header h1 {
+        font-size: 1.4rem;
+    }
+
+    .theme-button {
+        padding: 8px 13px;
+    }
+
+    .hero-text h2 {
+        font-size: 2rem;
+    }
+
+    section h2 {
+        font-size: 1.6rem;
+    }
 }
